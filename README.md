@@ -358,8 +358,8 @@ get past a `needs_input`. Three things are never assumed: the lanes
 `bug-fix-backlog`'s Intake proposes; your consent to keep the builder framing or
 your answers on the state branch (`/start-product` on assumptions takes both as
 no); and a `/start-product` question that recommends no option (the licence, when
-the repository holds a file of another one), which stays open for the design run
-to ask.
+the repository holds a file of another one, unless the brief was vetted under
+private source), which stays open for the design run to ask.
 
 ## Context and handoffs
 
