@@ -46,7 +46,9 @@ cd /tmp/ccp && claude   # then: /start-product ~/ideas/2026-11-05-my-idea.md ~/m
    free and each price, the licence, the stack, what the first release leaves out,
    the first experiment and when to stop, the open risks, the working name, the
    personal data collected, the accounts opened in your name); who owns the
-   repository and whether it is public; and what the state branch keeps: the
+   repository and whether it is public (for a brief the skill vetted under
+   private source, which keeps the code closed, it recommends no licence and a
+   private repository); and what the state branch keeps: the
    builder framing (recommended: no, local only) and your answers (recommended:
    yes, so a re-run or a new session has them). Then it copies the brief to
    `docs/brief.md` and writes the framing to `docs/builder-context.md`; every
@@ -356,8 +358,8 @@ get past a `needs_input`. Three things are never assumed: the lanes
 `bug-fix-backlog`'s Intake proposes; your consent to keep the builder framing or
 your answers on the state branch (`/start-product` on assumptions takes both as
 no); and a `/start-product` question that recommends no option (the licence, when
-the repository holds a file of another one), which stays open for the design run
-to ask.
+the repository holds a file of another one), which stays open for the design
+run to ask.
 
 ## Context and handoffs
 
