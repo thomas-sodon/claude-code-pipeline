@@ -1,10 +1,43 @@
+# Same shape as new-software-idea's, strut-cut's and answerable-ai-review's
+# .mergify.yml (modelled on maestro's).
+#
+# In-place checks: Mergify updates each queued PR's own branch with main, waits
+# for its checks on that updated head, then merges it. That keeps the queue
+# working when main's branch protection requires branches to be up to date. In-place
+# checks need serial mode, batch_size 1, one check at a time, no check retries,
+# and merge_conditions identical to queue_conditions: keep the two lists equal.
+# Green means ci's `check` passed and Answerable's `Reply coverage` passed.
+# The AI review must pass, as GitHub's branch protection also requires. Its job
+# fails whenever it posts a finding, and a reply re-runs only `Reply coverage`, so a PR
+# whose findings were answered by reply needs another push before it can queue.
+# `Reply coverage` fails while any finding is unanswered.
 queue_rules:
   - name: default
+    batch_size: 1
+    max_checks_retries: 0
     queue_conditions:
       - base = main
       - check-success = check
+      # The AI review passed (it is skipped on fork PRs).
+      - or:
+          - check-success = Review
+          - check-skipped = Review
+      - check-success = Reply coverage
     merge_conditions:
+      - base = main
       - check-success = check
+      # The AI review passed (it is skipped on fork PRs).
+      - or:
+          - check-success = Review
+          - check-skipped = Review
+      - check-success = Reply coverage
     merge_method: squash
 merge_queue:
+  mode: serial
   max_parallel_checks: 1
+# Queue every same-repo PR once it meets queue_conditions; omitted, Mergify
+# queues only on `@Mergifyio queue`. Fork PRs are left out: a person reviews one
+# and queues it with `@Mergifyio queue`. Needs Merge Protections activated.
+merge_protections_settings:
+  auto_merge_conditions:
+    - -from-fork
