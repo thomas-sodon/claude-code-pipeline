@@ -7,12 +7,10 @@
 # checks need serial mode, batch_size 1, one check at a time, no check retries,
 # and merge_conditions identical to queue_conditions: keep the two lists equal.
 # Green means ci's `check` passed and Answerable's `Reply coverage` passed.
-# The AI review must have finished on this head, but need not pass: its job
-# fails whenever it posts a finding, and a reply re-runs only reply coverage, so
-# requiring success would block a PR whose findings were all answered until
-# someone pushed again. Requiring it to have finished stops a reply-triggered
-# `Reply coverage` check from going green before the review of a new push has posted
-# anything. Reply coverage fails while any finding is unanswered.
+# The AI review must pass, as GitHub's branch protection also requires. Its job
+# fails whenever it posts a finding, and a reply re-runs only `Reply coverage`, so a PR
+# whose findings were answered by reply needs another push before it can queue.
+# `Reply coverage` fails while any finding is unanswered.
 queue_rules:
   - name: default
     batch_size: 1
@@ -20,19 +18,17 @@ queue_rules:
     queue_conditions:
       - base = main
       - check-success = check
-      # The AI review has finished (skipped on fork PRs).
+      # The AI review passed (it is skipped on fork PRs).
       - or:
           - check-success = Review
-          - check-failure = Review
           - check-skipped = Review
       - check-success = Reply coverage
     merge_conditions:
       - base = main
       - check-success = check
-      # The AI review has finished (skipped on fork PRs).
+      # The AI review passed (it is skipped on fork PRs).
       - or:
           - check-success = Review
-          - check-failure = Review
           - check-skipped = Review
       - check-success = Reply coverage
     merge_method: squash
