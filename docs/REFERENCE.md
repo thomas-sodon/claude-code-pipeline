@@ -241,8 +241,9 @@ comments and resolves its threads whose defect is fixed (which is why its job ha
 `contents: write`; it never pushes);
 [`answerable-ai-review-replies.yml`](../examples/answerable-ai-review-replies.yml)
 re-runs the reply gate when a finding is answered. Copy both to `.github/workflows/` and add the secret `CLAUDE_CODE_OAUTH_TOKEN`
-by name (`gh secret set CLAUDE_CODE_OAUTH_TOKEN`; never write the value down). Its
-checks:
+by name (`gh secret set CLAUDE_CODE_OAUTH_TOKEN`; never write the value down). The
+reviewer has only the `Read`, `Glob` and `Grep` tools, and doesn't load the
+repository's `CLAUDE.md` or Claude Code settings. Its checks:
 
 | Check | Does | Use |
 |---|---|---|
