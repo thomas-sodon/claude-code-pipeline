@@ -35,9 +35,26 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
+      # A self-hosted runner may be reused, so give Claude Code empty folders: the
+      # reviewer could otherwise read session files that earlier jobs left behind.
+      - name: Isolate Claude Code's own files
+        run: |
+          echo "CLAUDE_CONFIG_DIR=$RUNNER_TEMP/claude-config" >> "$GITHUB_ENV"
+          echo "CLAUDE_CODE_TMPDIR=$RUNNER_TEMP/claude-tmp" >> "$GITHUB_ENV"
       - uses: thomas-sodon/answerable-ai-review@1d94c55a3afe6959bdb51137ce072466e24cd9ff # v0.2.0
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      # Counts, outcome, cost and duration only: no code, prompts or finding text.
+      # A failed upload must not fail the review.
+      - name: Keep the run record
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: answerable-run-review-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/answerable-run-review.json
+          if-no-files-found: warn
+          retention-days: 90
 
   # Fail while any finding is still unanswered (no Claude call, no credential).
   # Runs after the review so this push's own findings count and threads it
