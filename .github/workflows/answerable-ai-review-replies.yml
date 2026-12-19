@@ -34,7 +34,7 @@ jobs:
     concurrency:
       group: answerable-replies-${{ github.event.pull_request.number }}-${{ github.event_name }}
     steps:
-      - uses: thomas-sodon/answerable-ai-review@1d94c55a3afe6959bdb51137ce072466e24cd9ff # v0.2.0
+      - uses: thomas-sodon/answerable-ai-review@00e78d70023397b360059d1ca3ad928cfebc47fb # v0.3.0
         with:
           mode: replies
 

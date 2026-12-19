@@ -41,7 +41,7 @@ jobs:
         run: |
           echo "CLAUDE_CONFIG_DIR=$RUNNER_TEMP/claude-config" >> "$GITHUB_ENV"
           echo "CLAUDE_CODE_TMPDIR=$RUNNER_TEMP/claude-tmp" >> "$GITHUB_ENV"
-      - uses: thomas-sodon/answerable-ai-review@1d94c55a3afe6959bdb51137ce072466e24cd9ff # v0.2.0
+      - uses: thomas-sodon/answerable-ai-review@00e78d70023397b360059d1ca3ad928cfebc47fb # v0.3.0
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       # Counts, outcome, cost and duration only: no code, prompts or finding text.
@@ -75,6 +75,6 @@ jobs:
       group: answerable-replies-${{ github.event.pull_request.number }}-push
       cancel-in-progress: true
     steps:
-      - uses: thomas-sodon/answerable-ai-review@1d94c55a3afe6959bdb51137ce072466e24cd9ff # v0.2.0
+      - uses: thomas-sodon/answerable-ai-review@00e78d70023397b360059d1ca3ad928cfebc47fb # v0.3.0
         with:
           mode: replies
