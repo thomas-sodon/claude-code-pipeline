@@ -1,5 +1,5 @@
 # This repository's own AI review; examples/answerable-ai-review.yml is the copy for other repositories
-# (identical but for the runner).
+# (identical but for the header comments).
 name: Answerable AI Review
 
 on:
@@ -18,7 +18,7 @@ jobs:
   review:
     name: Review
     if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'metronome-light' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     # contents: write only so GitHub lets it resolve fixed threads; it never
     # pushes, and persist-credentials: false keeps the token out of git config.
     permissions:
@@ -65,7 +65,7 @@ jobs:
     name: Reply coverage
     needs: review
     if: ${{ !cancelled() && needs.review.result != 'cancelled' }}
-    runs-on: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'metronome-light' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: read

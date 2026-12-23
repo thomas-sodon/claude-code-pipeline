@@ -1,5 +1,5 @@
 # This repository's own AI review; examples/answerable-ai-review-replies.yml is the copy for other repositories
-# (identical but for the runner).
+# (identical but for the header comments).
 name: Answerable AI Review
 
 on:
@@ -26,7 +26,7 @@ jobs:
   replies:
     name: Reply coverage
     if: github.event_name != 'issue_comment'
-    runs-on: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'metronome-light' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     # A review with comments fires pull_request_review and
     # pull_request_review_comment at once, and each reports its own check.
     # Group by event so one event's run never cancels the other's, and let
@@ -51,7 +51,7 @@ jobs:
       (contains(github.event.comment.body, '<!-- answerable:overflow-ack -->') ||
        contains(github.event.changes.body.from, '<!-- answerable:overflow-ack -->')) &&
       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
-    runs-on: metronome-light
+    runs-on: ubuntu-latest
     permissions:
       actions: write
       checks: read
